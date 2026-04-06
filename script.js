@@ -15,6 +15,8 @@ MAX_FPS = 120; // Maximum frames per second is set here
 // Define colors if you want.
 const TAN = { r: 232, g: 204, b: 130 };
 const BLUE = { r: 19, g: 59, b: 207};
+const LEFTBLUE = { r: 255, g: 0, b: 0};
+const RIGHTBLUE = { r: 0, g: 255, b: 0};
 const BLACK = { r: 0, g: 0, b: 0 };
 const DARKTAN = { r: 148, g: 133, b: 93}
 let color = TAN;
@@ -39,7 +41,7 @@ function update() {
       let right;
       let previouscolor;
       //gravity logic
-      if (checkDirections(x, y, 0, -1, BLACK, TAN) || checkDirections(x, y, 0, -1, BLACK, BLUE) || checkDirections(x, y, 0, -1, BLACK, DARKTAN)) {
+      if (isPixel(image, x, y, BLACK) && !(isPixel(image, x, y - 1, BLACK))) {
         previouscolor = getPixel(image, x, y - 1);
         setPixel(image, x, y, previouscolor);
         setPixel(image, x, y - 1, BLACK);
@@ -56,14 +58,13 @@ function update() {
       } else {
         right = 0;
       }
+      if (isPixel(image, x, y, BLUE)) {
       if (Math.random() > 0.5 && (checkDirections(x, y, 0, 1, BLUE, BLUE) || checkDirections(x, y, 0, 1, BLUE, DARKTAN)) && left == 1) {
-        previouscolor = getPixel(image, x, y);
         setPixel(image, x, y, BLACK);
-        setPixel(image, x - 1, y, previouscolor);
+        setPixel(image, x - 1, y, LEFTBLUE);
       } else if ((checkDirections(x, y, 0, 1, BLUE, BLUE) || checkDirections(x, y, 0, 1, BLUE, DARKTAN)) && right == 1) {
-        previouscolor = getPixel(image, x, y);
         setPixel(image, x, y, BLACK);
-        setPixel(image, x + 1, y, previouscolor);
+        setPixel(image, x + 1, y, RIGHTBLUE);
       }
       //wet sand logic
       if (checkDirections(x, y, 0, 1, TAN, BLUE)) {
@@ -74,6 +75,15 @@ function update() {
         setPixel(image, x, y - 1, BLACK)
         setPixel(image, x, y, DARKTAN)
       }
+      // if (isPixel(image, x, y, LEFTBLUE) && left) {
+      //   setPixel(image, x, y, BLACK);
+      //   setPixel(image, x - 1, y, LEFTBLUE)
+      // }
+      // if (isPixel(image, x, y, RIGHTBLUE) && right) {
+      //   setPixel(image, x, y, BLACK);
+      //   setPixel(image, x + 1, y, RIGHTBLUE)
+      // }
+    }
     }
   }
 }
