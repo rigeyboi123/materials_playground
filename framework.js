@@ -2,13 +2,13 @@
 
 // Students: you can edit these but you must also change them in
 // index.html.
-const DIM = 100;
-const ZOOM = 6;
+const DIM = 50;
+const ZOOM = 12;
 
 // FRAME LIFECYCLE
 
 // derived from https://www.aleksandrhovhannisyan.com/blog/javascript-game-loop/
-let MAX_FPS = 30;
+let MAX_FPS = 240;
 let previousTimeMs = 0;
 function updateWrapper() {
   requestAnimationFrame((currentTimeMs) => {
