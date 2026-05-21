@@ -39,7 +39,7 @@ function drawWrapper() {
 
 function startWrapper() {
   start();
-  ctx.putImageData(image, 0, 0);
+  //ctx.putImageData(image, 0, 0);
   updateWrapper();
 }
 
