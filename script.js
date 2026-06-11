@@ -1,6 +1,6 @@
 /*
   To Do
- * delete cursor before drawing cursor
+ * make deleteCursor() apply to all sizes
  */
 
 
@@ -31,6 +31,8 @@ const PINK = { r: 217, g: 141, b:194};
 const colors = [TAN, BLUE, BGCOLOR, BROWN];
 let mousex, mousey;
 let [oldmousex, oldmousey] = [0, 0];
+let oldcolors = [BGCOLOR];
+let oldColor = BGCOLOR;
 let mouseColor = TAN;
 let previouscolor;
 
@@ -47,10 +49,10 @@ function start() {
 // Access the next frame using the variable `image`.
 // Access the previous frame using the variable `oldImage`.
 function update() {
-  deleteCursor();
   drawCursor();
   for (let y = DIM - 1; y >= 0; y--) {
     for (let x = 0; x < DIM; x++) {
+      
       //gravity logic
       gravityLogic(x, y);
 
@@ -66,7 +68,7 @@ function gravityLogic(x, y) {
   if (isPixel(image, x, y, BGCOLOR) && !(isPixel(image, x, y - 1, BGCOLOR))) {
     previouscolor = getPixel(image, x, y - 1);
     setPixel(image, x, y, previouscolor);
-    setPixel(image, x, y - 1, BGCOLOR);
+    setPixel(image, x, y - SIZE, BGCOLOR);
   }
 }
 
@@ -75,17 +77,28 @@ function checkDirections (x, y, addendToX, addendToY, color1, color2) {
 }
 
 function drawCursor() {
+  deleteCursor();
   oldmousex = mousex;
   oldmousey = mousey;
+  oldColor = getPixel(image, oldmousex, oldmousey);
+  //oldcolors = [];
   for (x = mousex - radius; x <= mousex + radius; x++) {
    for (y = mousey - radius; y <= mousey + radius; y++) {
+      //oldColors.append(getPixel(image, x, y));
       setPixel(image, x, y, mouseColor);
     }
   }
 }
 
 function deleteCursor() {
-  setPixel(image, oldmousex, oldmousey, BGCOLOR);
+
+  for (x = oldmousex - radius; x <= oldmousex + radius; x++) {
+    for (y = oldmousey - radius; y <= oldmousey + radius; y++) {
+      //setPixel(image, x, y, oldcolors)
+    }
+  }
+
+  setPixel(image, oldmousex, oldmousey, oldColor);
 }
 
 // Event listeners (functions that happen when the user does something)
@@ -107,7 +120,7 @@ function mousemove(event) {
 
 function wheel(event) {
   if(event.deltaY > 0 && SIZE > 1) {
-    SIZE--;
+    SIZE--
     radius = Math.floor(SIZE / 2);
     drawCursor();
   } else if(event.deltaX && SIZE < MAX_SIZE) {
